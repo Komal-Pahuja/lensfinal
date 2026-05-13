@@ -23,7 +23,7 @@ jobs:
         run: npm install
 
       - name: Run Backend
-        working-directory: ./eyeglass/backend
+        working-directory: ./backend
         run: |
           npm start &
           sleep 10
