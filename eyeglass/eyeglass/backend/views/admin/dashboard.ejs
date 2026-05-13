@@ -1,0 +1,19 @@
+<%- include('../partials/header', { title }) %>
+
+<section class="grid-3">
+  <article class="card"><h3>Products</h3><p><%= stats.productsCount %></p></article>
+  <article class="card"><h3>Orders</h3><p><%= stats.ordersCount %></p></article>
+  <article class="card"><h3>Users</h3><p><%= stats.usersCount %></p></article>
+</section>
+
+<section class="card">
+  <h2>Quick Links</h2>
+  <div class="row-actions">
+    <a class="btn" href="/admin/products">Product Management</a>
+    <a class="btn" href="/admin/categories">Category Management</a>
+    <a class="btn" href="/admin/orders">Order Management</a>
+    <a class="btn" href="/admin/users">User Management</a>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

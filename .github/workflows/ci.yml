@@ -1,0 +1,49 @@
+name: Eyeglass CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Backend Dependencies
+        working-directory: ./backend
+        run: npm install
+
+      - name: Run Backend
+        working-directory: ./backend
+        run: |
+          npm start &
+          sleep 10
+
+      - name: Deploy to VPS Server
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSH_KEY }}
+          port: 22
+          script: |
+            cd /var/www/eyeglass
+
+            # Pull latest code
+            git pull origin main
+
+            # Install dependencies
+            cd backend
+            npm install
+
+            # Restart application using PM2
+            pm2 restart eyeglass-app || pm2 start server.js --name eyeglass-app

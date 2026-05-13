@@ -1,0 +1,19 @@
+<%- include('../partials/header', { title }) %>
+
+<section class="card">
+  <h1>Order History</h1>
+  <% if (!orders.length) { %>
+    <p>No orders yet.</p>
+  <% } %>
+
+  <% orders.forEach((order) => { %>
+    <article class="line">
+      <h3>Order #<%= order._id %></h3>
+      <p>Status: <strong><%= order.status %></strong></p>
+      <p>Total: $<%= order.totalAmount.toFixed(2) %></p>
+      <p>Placed on: <%= new Date(order.createdAt).toLocaleString() %></p>
+    </article>
+  <% }) %>
+</section>
+
+<%- include('../partials/footer') %>

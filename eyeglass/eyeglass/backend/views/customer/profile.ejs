@@ -1,0 +1,11 @@
+<%- include('../partials/header', { title }) %>
+
+<section class="card">
+  <h1>Profile</h1>
+  <p><strong>Name:</strong> <%= user.name %></p>
+  <p><strong>Email:</strong> <%= user.email %></p>
+  <p><strong>Role:</strong> <%= user.role %></p>
+  <p><strong>Joined:</strong> <%= new Date(user.createdAt).toLocaleDateString() %></p>
+</section>
+
+<%- include('../partials/footer') %>

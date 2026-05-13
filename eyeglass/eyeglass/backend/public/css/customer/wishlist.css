@@ -1,0 +1,21 @@
+/* WISHLIST PAGE SCOPE */
+
+/* Wishlist page background */
+body:has(.main .wishlist-container),
+body:has(.main section.card form[action^='/customer/wishlist']) {
+	background: radial-gradient(circle at 15% 10%, #1c264a, #0f1530 45%, #0b1024 80%);
+}
+
+.main section.card:has(form[action^='/customer/wishlist']) {
+	padding: 30px;
+	border-radius: 10px;
+	background: #ffffff;
+	border: 1px solid #e5e7eb;
+	margin-bottom: 25px;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+	transition: box-shadow 0.3s ease;
+}
+
+.main section.card:has(form[action^='/customer/wishlist']):hover {
+	box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}

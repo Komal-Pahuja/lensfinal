@@ -1,0 +1,109 @@
+/* ORDER SECTION CARD */
+
+/* Orders page background */
+body:has(.main section.card:has(> h1):has(.line h3)) {
+	background: radial-gradient(circle at 15% 10%, #1c264a, #0f1530 45%, #0b1024 80%);
+}
+
+.main section.card:has(> h1):has(.line h3):not(:has(form)) {
+  padding: 30px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.3s ease;
+}
+
+.main section.card:has(> h1):has(.line h3):not(:has(form)):hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* PAGE TITLE */
+
+.main section.card:has(> h1):has(.line h3):not(:has(form)) h1 {
+  margin-bottom: 25px;
+  color: #1f2937;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* ORDER ITEM */
+
+.main section.card:has(> h1):has(.line h3):not(:has(form)) .line {
+  padding: 18px 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  background: #fafafa;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* HOVER EFFECT */
+
+.main section.card:has(> h1):has(.line h3):not(:has(form)) .line:hover {
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+
+/* ORDER ID */
+
+.main section.card:has(> h1):has(.line h3):not(:has(form)) .line h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+  color: #111827;
+  font-weight: 600;
+}
+
+/* ORDER DETAILS */
+
+.main section.card:has(> h1):has(.line h3):not(:has(form)) .line p {
+  font-size: 14px;
+  color: #4b5563;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+/* STATUS BADGE */
+
+.main section.card:has(> h1):has(.line h3):not(:has(form)) .line strong {
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* TOTAL PRICE */
+
+.main section.card:has(> h1):has(.line h3):not(:has(form)) .line p:nth-child(3) {
+  font-weight: 600;
+  color: #2563eb;
+  font-size: 15px;
+}
+
+/* EMPTY STATE */
+
+.main section.card:has(> h1):has(.line h3):not(:has(form)) > p {
+  color: #6b7280;
+  font-style: italic;
+  text-align: center;
+  padding: 20px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .main section.card:has(> h1):has(.line h3):not(:has(form)) {
+    padding: 20px;
+  }
+
+  .main section.card:has(> h1):has(.line h3):not(:has(form)) .line {
+    padding: 15px;
+  }
+}

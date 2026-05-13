@@ -1,0 +1,50 @@
+<%- include('../partials/header', { title }) %>
+
+<section class="card">
+  <h1>Your Cart</h1>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+  <% if (!cart.items.length) { %>
+    <p>Your cart is empty.</p>
+  <% } %>
+
+  <% cart.items.forEach((item) => { %>
+    <% if (!item.product) { %>
+      <div class="row-between line">
+        <div>
+          <strong>Unavailable product</strong>
+          <p>This item is no longer available and was removed.</p>
+        </div>
+      </div>
+    <% } else { %>
+    <div class="row-between line">
+      <div>
+        <strong><%= item.product.name %></strong>
+        <p>$<%= item.product.price.toFixed(2) %> x <%= item.quantity %></p>
+      </div>
+      <div class="row-actions">
+        <form action="/customer/cart/update" method="POST" class="inline-form">
+          <input type="hidden" name="productId" value="<%= item.product._id %>" />
+          <input type="number" name="quantity" min="1" value="<%= item.quantity %>" />
+          <button class="btn" type="submit">Update</button>
+        </form>
+        <form action="/customer/cart/remove/<%= item.product._id %>" method="POST">
+          <button class="btn btn-danger" type="submit">Remove</button>
+        </form>
+      </div>
+    </div>
+    <% } %>
+  <% }) %>
+
+  <h3>Total: $<%= total.toFixed(2) %></h3>
+
+  <% if (cart.items.length) { %>
+    <form action="/customer/orders/place" method="POST" class="auth-form">
+      <input type="text" name="shippingAddress" placeholder="Shipping Address" required />
+      <button class="btn" type="submit">Place Order</button>
+    </form>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

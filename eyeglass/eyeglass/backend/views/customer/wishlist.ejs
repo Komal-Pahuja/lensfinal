@@ -1,0 +1,32 @@
+<%- include('../partials/header', { title }) %>
+
+<section class="card">
+  <h1>Your Wishlist</h1>
+  <% if (!wishlist.products.length) { %>
+    <p>No products in wishlist.</p>
+  <% } %>
+
+  <div class="products-grid">
+    <% wishlist.products.forEach((product) => { %>
+      <article class="card product-card">
+        <img src="<%= product.image || 'https://via.placeholder.com/400x240?text=Wishlist' %>" alt="<%= product.name %>" />
+        <h3><%= product.name %></h3>
+        <p>$<%= product.price.toFixed(2) %></p>
+        <div class="row-actions">
+          <a class="btn" href="/products/<%= product._id %>">View</a>
+          <form action="/customer/cart" method="POST" class="inline-form">
+            <input type="hidden" name="productId" value="<%= product._id %>" />
+            <input type="hidden" name="quantity" value="1" />
+            <button class="btn" type="submit">Add to Cart</button>
+          </form>
+          <form action="/customer/wishlist/toggle" method="POST" class="inline-form">
+            <input type="hidden" name="productId" value="<%= product._id %>" />
+            <button class="btn btn-danger" type="submit">Remove</button>
+          </form>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

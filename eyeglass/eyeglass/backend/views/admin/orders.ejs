@@ -1,0 +1,30 @@
+<%- include('../partials/header', { title }) %>
+
+<section class="card">
+  <h1>Order Management</h1>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+  <% if (typeof success !== 'undefined' && success) { %>
+    <p><%= success %></p>
+  <% } %>
+  <% orders.forEach((order) => { %>
+    <article class="line">
+      <h3>Order #<%= order._id %></h3>
+      <p>Customer: <%= order.user?.name || 'Unknown' %> (<%= order.user?.email || '' %>)</p>
+      <p>Total: $<%= order.totalAmount.toFixed(2) %></p>
+      <p>Address: <%= order.shippingAddress %></p>
+      <p>Stock Updated: <strong><%= order.stockDeducted ? 'Yes' : 'No' %></strong></p>
+      <form action="/admin/orders/<%= order._id %>/status" method="POST" class="inline-form">
+        <select name="status">
+          <% ['pending', 'processing', 'shipped', 'delivered', 'cancelled'].forEach((status) => { %>
+            <option value="<%= status %>" <%= order.status === status ? 'selected' : '' %>><%= status %></option>
+          <% }) %>
+        </select>
+        <button class="btn" type="submit">Update Status</button>
+      </form>
+    </article>
+  <% }) %>
+</section>
+
+<%- include('../partials/footer') %>
